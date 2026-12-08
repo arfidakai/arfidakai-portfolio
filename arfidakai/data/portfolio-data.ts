@@ -5,7 +5,7 @@ export const portfolioData = {
     fullName: "Arfida Nuha Pinata",
     title: "AI-Curious Web Developer",
     tagline: "Vibe coding ideas into intelligent digital products",
-    email: "arfidapinata2702@gmail.com",
+    email: "arfidapinata2703@gmail.com",
     location: "Indonesia",
   },
 
@@ -165,7 +165,7 @@ export const portfolioData = {
     title: "Let's build something intelligent.",
     description:
       "I'm open to collaboration in web development, AI experimentation, and building digital products that solve real problems.",
-    email: "arfidapinata2702@gmail.com",
+    email: "arfidapinata2703@gmail.com",
     socials: [
       { platform: "LinkedIn", url: "https://linkedin.com/in/arfidapinata" },
       { platform: "GitHub", url: "https://github.com/arfidakai" },
