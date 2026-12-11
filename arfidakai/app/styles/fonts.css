@@ -1,9 +1,120 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Poppins:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap');
-
 body {
-  font-family: 'Inter', sans-serif;
+  background: #F4F1EA;
+  color: #141414;
+  font-family: var(--font-body), sans-serif;
 }
 
-h1, h2, h3, h4, h5, h6 {
-  font-family: 'Poppins', sans-serif;
+.font-display {
+  font-family: var(--font-display), Georgia, serif;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-display), Georgia, serif;
+}
+
+.font-mono,
+code,
+pre {
+  font-family: var(--font-mono), monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+.editorial-section {
+  border-bottom: 1px solid rgb(20 20 20 / 20%);
+  padding: 5rem 1.5rem;
+}
+
+.editorial-container {
+  margin-inline: auto;
+  max-width: 80rem;
+}
+
+.editorial-heading {
+  display: grid;
+  gap: 1.5rem;
+  margin-bottom: 2.5rem;
+}
+
+.section-index {
+  color: #B3431F;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.6875rem;
+  letter-spacing: 0.12em;
+  line-height: 1.6;
+  text-transform: uppercase;
+}
+
+.section-title {
+  color: #141414;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(2.75rem, 6vw, 5rem);
+  letter-spacing: -0.035em;
+  line-height: 0.95;
+}
+
+.editorial-link {
+  position: relative;
+  text-decoration: none;
+}
+
+.editorial-link::after {
+  position: absolute;
+  right: 0;
+  bottom: -0.25rem;
+  left: 0;
+  height: 1px;
+  background: #B3431F;
+  content: "";
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 180ms ease;
+}
+
+.editorial-link:hover::after,
+.editorial-link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid #B3431F;
+  outline-offset: 3px;
+}
+
+@media (min-width: 768px) {
+  .editorial-section {
+    padding: 7rem 3rem;
+  }
+
+  .editorial-heading {
+    grid-template-columns: minmax(150px, 0.35fr) minmax(0, 1.65fr);
+    gap: 3rem;
+    margin-bottom: 3.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .editorial-section {
+    padding-inline: 4rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

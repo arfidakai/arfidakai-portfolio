@@ -1,102 +1,97 @@
-'use client';
-
 import Image from 'next/image';
-import { motion } from 'motion/react';
-import { ArrowUpRight, Github } from 'lucide-react';
 import { portfolioData } from '@/data/portfolio-data';
 
-const cardClassName =
-  'inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border px-4 py-2 text-sm font-semibold transition-colors';
+type Project = (typeof portfolioData.projects)[number];
 
-const ProjectCard = ({
+const ProjectRow = ({
   project,
   index,
 }: {
-  project: (typeof portfolioData.projects)[number];
+  project: Project;
   index: number;
 }) => (
-  <motion.article
-    initial={{ opacity: 0, y: 24 }}
-    whileInView={{ opacity: 1, y: 0 }}
-    viewport={{ once: true }}
-    transition={{ duration: 0.5, delay: (index % 2) * 0.1 }}
-    className="flex h-full flex-col overflow-hidden rounded-[2rem] border border-white/10 bg-[#161924]"
-  >
-    <div className="relative aspect-[16/9] overflow-hidden bg-[#0F111A]">
-      <Image
-        src={project.image}
-        alt={`${project.title} project screenshot`}
-        fill
-        sizes="(max-width: 767px) 100vw, (max-width: 1152px) 50vw, 576px"
-        className="object-cover"
-      />
-      {project.category && (
-        <span className="absolute left-4 top-4 rounded-full border border-white/15 bg-[#0A0C14]/85 px-3 py-1 text-xs font-bold uppercase tracking-wider text-indigo-200">
-          {project.category}
-        </span>
-      )}
-    </div>
+  <article className="group grid gap-8 border-b border-[#141414]/20 py-8 transition-colors hover:border-[#B3431F] md:grid-cols-[minmax(0,1.15fr)_minmax(220px,0.85fr)] md:gap-10 md:py-10">
+    <div className="flex flex-col items-start">
+      <p className="mb-4 font-mono text-[10px] uppercase tracking-[0.16em] text-[#B3431F]">
+        {String(index + 1).padStart(2, '0')} / {project.category ?? (index === 0 ? 'Featured' : 'Project')}
+      </p>
+      <h3
+        className={`font-display leading-[0.95] tracking-tight text-[#141414] transition-colors group-hover:text-[#B3431F] ${
+          index === 0 ? 'text-5xl sm:text-6xl md:text-7xl' : 'text-4xl sm:text-5xl'
+        }`}
+      >
+        {project.title}
+      </h3>
+      <p className="mt-2 font-mono text-xs uppercase tracking-wide text-[#65615B]">
+        {project.subtitle}
+      </p>
 
-    <div className="flex flex-1 flex-col p-6 sm:p-8">
-      <div>
-        <h3 className="text-2xl font-bold text-white">{project.title}</h3>
-        <p className="mt-1 text-sm font-medium text-indigo-300">{project.subtitle}</p>
+      <div className="mt-7 max-w-2xl">
+        <h4 className="font-mono text-[10px] uppercase tracking-[0.15em] text-[#B3431F]">
+          Problem
+        </h4>
+        <p className="mt-2 text-sm leading-6 text-[#45433F] sm:text-base">
+          {project.problem}
+        </p>
       </div>
-      <div className="mt-6">
-        <h4 className="text-xs font-bold uppercase tracking-[0.16em] text-stone-300">Problem</h4>
-        <p className="mt-2 text-sm leading-relaxed text-stone-200">{project.problem}</p>
-      </div>
+
       <div className="mt-5">
-        <h4 className="text-xs font-bold uppercase tracking-[0.16em] text-stone-300">What I built</h4>
-        <ul className="mt-3 space-y-2">
+        <h4 className="font-mono text-[10px] uppercase tracking-[0.15em] text-[#B3431F]">
+          What I built
+        </h4>
+        <ul className="mt-2 space-y-1">
           {project.built.map((item) => (
-            <li key={item} className="flex gap-3 text-sm leading-relaxed text-stone-200">
-              <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-indigo-400" />
+            <li
+              key={item}
+              className="grid grid-cols-[12px_minmax(0,1fr)] gap-2 text-sm leading-6 text-[#45433F] sm:text-base"
+            >
+              <span aria-hidden="true" className="font-mono text-[#B3431F]">—</span>
               <span>{item}</span>
             </li>
           ))}
         </ul>
       </div>
-      <ul className="mt-6 flex flex-wrap gap-2" aria-label={`${project.title} technologies`}>
-        {project.stack.map((technology) => (
-          <li
-            key={technology}
-            className="rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-medium text-stone-200"
-          >
-            {technology}
-          </li>
-        ))}
-      </ul>
-      <div className="mt-auto flex flex-wrap gap-3 pt-7">
-        {project.link ? (
+
+      <p className="mt-5 font-mono text-[10px] uppercase leading-6 tracking-wide text-[#65615B] sm:text-xs">
+        {project.stack.join(' / ')}
+      </p>
+
+      <div className="mt-6 flex flex-wrap gap-x-6 gap-y-3 font-mono text-xs uppercase tracking-wide">
+        {project.link && (
           <a
             href={project.link}
             target="_blank"
             rel="noopener noreferrer"
-            className={`${cardClassName} border-indigo-400/40 bg-indigo-500/15 text-white hover:bg-indigo-500/30`}
+            className="editorial-link inline-flex min-h-11 items-center text-[#141414]"
           >
-            Live Demo <ArrowUpRight className="h-4 w-4" />
+            Live <span className="text-[#B3431F]">↗</span>
           </a>
-        ) : (
-          <span
-            aria-disabled="true"
-            title="No public demo link provided"
-            className={`${cardClassName} cursor-not-allowed border-white/10 text-stone-400`}
-          >
-            Live Demo
-          </span>
         )}
         <a
           href={project.github}
           target="_blank"
           rel="noopener noreferrer"
-          className={`${cardClassName} border-white/15 text-stone-100 hover:bg-white/10`}
+          className="editorial-link inline-flex min-h-11 items-center text-[#141414]"
         >
-          <Github className="h-4 w-4" /> Source Code
+          Code <span className="text-[#B3431F]">↗</span>
         </a>
       </div>
     </div>
-  </motion.article>
+
+    <div className="relative aspect-[4/5] overflow-hidden border border-[#141414]/15 bg-[#E8E2D6] opacity-100 transition duration-500 md:aspect-[4/5] lg:scale-[0.97] lg:opacity-0 lg:group-hover:scale-100 lg:group-hover:opacity-100 lg:group-focus-within:scale-100 lg:group-focus-within:opacity-100">
+      <Image
+        src={project.image}
+        alt={
+          'imageAlt' in project && project.imageAlt
+            ? project.imageAlt
+            : `${project.title} project screenshot`
+        }
+        fill
+        sizes="(max-width: 767px) 90vw, (max-width: 1023px) 40vw, 360px"
+        className="object-cover"
+      />
+    </div>
+  </article>
 );
 
 export const Projects = () => {
@@ -104,30 +99,36 @@ export const Projects = () => {
   const moreProjects = portfolioData.projects.slice(4);
 
   return (
-    <section id="projects" className="py-24 px-6 sm:px-8 md:py-32 md:px-24 bg-[#0F111A]">
-      <div className="max-w-6xl mx-auto">
-        <div className="max-w-2xl mb-14">
-          <span className="text-indigo-300 font-bold tracking-widest uppercase text-xs mb-4 block">Selected Work</span>
-          <h2 className="text-4xl md:text-5xl font-bold text-white mb-5">Projects</h2>
-          <p className="text-stone-300 text-lg font-light leading-relaxed">
-            Production-minded applications and tools built to solve specific user problems.
-          </p>
+    <section id="projects" className="editorial-section">
+      <div className="editorial-container">
+        <div className="editorial-heading">
+          <p className="section-index">04 / Selected Work</p>
+          <div>
+            <h2 className="section-title">Projects</h2>
+            <p className="mt-5 max-w-2xl text-base leading-7 text-[#45433F] sm:text-lg sm:leading-8">
+              Production-minded applications and tools built to solve specific user problems.
+            </p>
+          </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="border-t border-[#141414]/35">
           {featuredProjects.map((project, index) => (
-            <ProjectCard key={project.title} project={project} index={index} />
+            <ProjectRow key={project.title} project={project} index={index} />
           ))}
         </div>
 
         {moreProjects.length > 0 && (
-          <div className="mt-20">
-            <h3 className="text-2xl font-bold text-white mb-7">More projects</h3>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {moreProjects.map((project, index) => (
-                <ProjectCard key={project.title} project={project} index={index} />
-              ))}
-            </div>
+          <div className="mt-16">
+            <h3 className="mb-3 font-mono text-xs uppercase tracking-[0.16em] text-[#B3431F]">
+              More projects
+            </h3>
+            {moreProjects.map((project, index) => (
+              <ProjectRow
+                key={project.title}
+                project={project}
+                index={featuredProjects.length + index}
+              />
+            ))}
           </div>
         )}
       </div>
