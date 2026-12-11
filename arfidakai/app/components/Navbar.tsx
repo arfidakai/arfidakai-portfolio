@@ -15,12 +15,12 @@ export const Navbar = () => {
       animate={{ y: 0, opacity: 1 }}
       className="fixed top-0 left-0 right-0 z-50 bg-[#0F111A]/60 backdrop-blur-xl border-b border-white/5"
     >
-      <div className="flex items-center justify-between px-8 py-6 md:px-24">
-        <div className="text-xl font-bold tracking-tight text-white flex items-center gap-2">
-          <div className="w-8 h-8 rounded-lg bg-gradient-to-tr from-indigo-500 to-purple-400 flex items-center justify-center text-xs">
+      <div className="flex items-center justify-between gap-3 px-5 py-4 sm:px-8 sm:py-6 md:px-24">
+        <div className="min-w-0 text-sm sm:text-base font-bold tracking-tight text-white flex items-center gap-2">
+          <div className="w-8 h-8 shrink-0 rounded-lg bg-gradient-to-tr from-indigo-500 to-purple-400 flex items-center justify-center text-xs">
             {personal.name.charAt(0)}
           </div>
-          <span>{personal.name}<span className="text-indigo-400">.</span></span>
+          <span className="truncate">{personal.name}<span className="text-indigo-400">.</span></span>
         </div>
         <div className="hidden md:flex space-x-12">
           {navigation.map((item) => (
@@ -40,7 +40,7 @@ export const Navbar = () => {
           Hire Me
         </a>
         <button
-          className="md:hidden text-white"
+          className="md:hidden flex min-h-12 min-w-12 items-center justify-center rounded-xl text-white hover:bg-white/10"
           onClick={() => setIsOpen((prev) => !prev)}
           aria-label="Toggle menu"
           aria-expanded={isOpen}
@@ -64,7 +64,7 @@ export const Navbar = () => {
                   key={item.name}
                   href={item.href}
                   onClick={() => setIsOpen(false)}
-                  className="text-sm font-medium transition-colors hover:text-indigo-300 text-stone-300"
+                  className="flex min-h-11 items-center text-sm font-medium transition-colors hover:text-indigo-300 text-stone-200"
                 >
                   {item.name}
                 </a>
