@@ -1,8 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
-import { Menu, X } from 'lucide-react';
+import { useState } from 'react';
 import { portfolioData } from '@/data/portfolio-data';
 
 export const Navbar = () => {
@@ -10,76 +8,70 @@ export const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <motion.nav
-      initial={{ y: -20, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      className="fixed top-0 left-0 right-0 z-50 bg-[#0F111A]/60 backdrop-blur-xl border-b border-white/5"
-    >
-      <div className="flex items-center justify-between gap-3 px-5 py-4 sm:px-8 sm:py-6 md:px-24">
-        <div className="min-w-0 text-sm sm:text-base font-bold tracking-tight text-white flex items-center gap-2">
-          <div className="w-8 h-8 shrink-0 rounded-lg bg-gradient-to-tr from-indigo-500 to-purple-400 flex items-center justify-center text-xs">
-            {personal.name.charAt(0)}
-          </div>
-          <span className="truncate">{personal.name}<span className="text-indigo-400">.</span></span>
+    <header className="sticky top-0 z-50 border-b border-[#141414]/20 bg-[#F4F1EA]">
+      <nav
+        aria-label="Main navigation"
+        className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-6 px-6 py-4 sm:px-8 md:flex-nowrap md:px-12 lg:px-16"
+      >
+        <div className="flex min-h-11 items-center gap-3 text-sm font-semibold tracking-tight text-[#141414]">
+          <span className="flex h-8 w-8 items-center justify-center bg-[#B3431F] font-display text-sm text-[#F4F1EA]">
+            AP
+          </span>
+          <span>{personal.name}</span>
         </div>
-        <div className="hidden md:flex space-x-12">
-          {navigation.map((item) => (
+
+        <div className="hidden items-center gap-7 md:flex">
+          {navigation.map((item, index) => (
             <a
               key={item.name}
               href={item.href}
-              className="text-sm font-medium transition-colors hover:text-indigo-300 text-stone-300"
+              className="editorial-link flex min-h-11 items-center font-mono text-[11px] uppercase tracking-wide text-[#45433F]"
             >
-              {item.name}
+              <span className="mr-1 text-[#B3431F]">0{index + 1}</span> {item.name}
             </a>
           ))}
         </div>
+
         <a
           href="#contact"
-          className="hidden md:block px-6 py-2 rounded-full bg-white/5 border border-white/10 text-sm font-medium text-white hover:bg-white/10 transition-all"
+          className="editorial-link hidden min-h-11 items-center font-mono text-xs uppercase tracking-wide text-[#141414] lg:inline-flex"
         >
-          Hire Me
+          Hire Me ↗
         </a>
+
         <button
-          className="md:hidden flex min-h-12 min-w-12 items-center justify-center rounded-xl text-white hover:bg-white/10"
-          onClick={() => setIsOpen((prev) => !prev)}
-          aria-label="Toggle menu"
+          type="button"
+          className="flex min-h-11 min-w-14 items-center justify-center font-mono text-xs uppercase tracking-wider text-[#141414] md:hidden"
+          onClick={() => setIsOpen((open) => !open)}
+          aria-label={isOpen ? 'Close menu' : 'Open menu'}
           aria-expanded={isOpen}
         >
-          {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+          {isOpen ? 'Close −' : 'Menu +'}
         </button>
-      </div>
 
-      <AnimatePresence>
         {isOpen && (
-          <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: 'auto', opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.2 }}
-            className="md:hidden overflow-hidden border-t border-white/5"
-          >
-            <div className="flex flex-col px-8 py-6 gap-6">
-              {navigation.map((item) => (
-                <a
-                  key={item.name}
-                  href={item.href}
-                  onClick={() => setIsOpen(false)}
-                  className="flex min-h-11 items-center text-sm font-medium transition-colors hover:text-indigo-300 text-stone-200"
-                >
-                  {item.name}
-                </a>
-              ))}
+          <div className="grid w-full grid-cols-1 border-t border-[#141414]/20 py-3 md:hidden">
+            {navigation.map((item, index) => (
               <a
-                href="#contact"
+                key={item.name}
+                href={item.href}
                 onClick={() => setIsOpen(false)}
-                className="px-6 py-2 rounded-full bg-white/5 border border-white/10 text-sm font-medium text-white hover:bg-white/10 transition-all text-center"
+                className="flex min-h-11 items-center font-mono text-xs uppercase tracking-wide text-[#141414]"
               >
-                Hire Me
+                <span className="mr-3 text-[#B3431F]">0{index + 1}</span>
+                {item.name}
               </a>
-            </div>
-          </motion.div>
+            ))}
+            <a
+              href="#contact"
+              onClick={() => setIsOpen(false)}
+              className="editorial-link mt-2 inline-flex min-h-11 items-center font-mono text-xs uppercase tracking-wide text-[#141414]"
+            >
+              Hire Me ↗
+            </a>
+          </div>
         )}
-      </AnimatePresence>
-    </motion.nav>
+      </nav>
+    </header>
   );
 };

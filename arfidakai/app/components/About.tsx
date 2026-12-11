@@ -1,64 +1,51 @@
-'use client';
-
-import { motion } from 'motion/react';
 import { portfolioData } from '@/data/portfolio-data';
 
 export const About = () => {
   const { about } = portfolioData;
-  
+
   return (
-    <section id="about" className="py-24 px-6 sm:px-8 md:py-32 md:px-24 bg-[#0F111A] relative overflow-hidden">
-      <div className="absolute left-0 top-0 w-1 h-32 bg-gradient-to-b from-indigo-500 to-transparent"></div>
-      
-      <div className="max-w-6xl mx-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
-          <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-          >
-            <span className="text-indigo-400 font-bold tracking-widest uppercase text-xs mb-4 block">{about.label}</span>
-            <h2 className="text-4xl md:text-5xl font-bold text-white mb-8 leading-tight">
-              {about.title}
-            </h2>
-            <div className="space-y-5 text-stone-300 text-lg leading-relaxed font-light">
-              {about.paragraphs.map((paragraph, idx) => (
-                <p key={idx}>{paragraph}</p>
+    <section id="about" className="editorial-section">
+      <div className="editorial-container">
+        <div className="editorial-heading">
+          <p className="section-index">01 / {about.label}</p>
+          <h2 className="section-title">{about.title}</h2>
+        </div>
+
+        <div className="grid gap-12 border-b border-[#141414]/20 pb-12 md:grid-cols-[minmax(0,1.3fr)_minmax(240px,0.7fr)] md:gap-20">
+          <div className="max-w-3xl space-y-5 text-base leading-7 text-[#45433F] sm:text-lg sm:leading-8">
+            {about.paragraphs.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+          </div>
+          <div>
+            <h3 className="mb-4 font-mono text-xs uppercase tracking-[0.14em] text-[#B3431F]">
+              How I work
+            </h3>
+            <ul className="divide-y divide-[#141414]/15 border-y border-[#141414]/15">
+              {[
+                'End-to-end feature ownership',
+                'Business and stakeholder alignment',
+                'AI-assisted daily development',
+                'Remote and async collaboration',
+              ].map((item) => (
+                <li key={item} className="py-3 text-sm text-[#45433F]">
+                  {item}
+                </li>
               ))}
-            </div>
-            
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 mt-10">
-              {about.stats.map((stat) => (
-                <div key={stat.label} className="border-l-2 border-indigo-500/60 pl-4">
-                  <div className="text-3xl font-bold text-white mb-2">{stat.value}</div>
-                  <div className="text-sm leading-relaxed text-stone-300">{stat.label}</div>
-                </div>
-              ))}
-            </div>
-          </motion.div>
-          
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 1 }}
-            className="relative"
-          >
-            <div className="rounded-[2.5rem] bg-gradient-to-br from-indigo-600/20 to-purple-600/10 p-1">
-              <div className="rounded-[2.45rem] bg-[#161924] border border-white/5 p-7 sm:p-10">
-                <p className="text-xs font-bold uppercase tracking-[0.2em] text-indigo-300 mb-6">How I work</p>
-                <div className="space-y-4">
-                  {["End-to-end feature ownership", "Business and stakeholder alignment", "AI-assisted daily development", "Remote and async collaboration"].map((item) => (
-                    <div key={item} className="flex items-center gap-4 rounded-2xl bg-white/5 border border-white/10 px-5 py-4">
-                      <span className="w-2 h-2 rounded-full bg-indigo-400 shrink-0" />
-                      <span className="text-sm sm:text-base font-medium text-stone-200">{item}</span>
-                    </div>
-                  ))}
-                </div>
+            </ul>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 divide-y divide-[#141414]/20 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+          {about.stats.map((stat, index) => (
+            <div key={stat.label} className="flex items-start gap-4 py-5 sm:px-5 sm:first:pl-0">
+              <span className="pt-1 font-mono text-[10px] text-[#B3431F]">0{index + 1}</span>
+              <div>
+                <p className="font-display text-4xl leading-none text-[#141414]">{stat.value}</p>
+                <p className="mt-2 max-w-[18ch] text-sm leading-5 text-[#65615B]">{stat.label}</p>
               </div>
             </div>
-          </motion.div>
+          ))}
         </div>
       </div>
     </section>

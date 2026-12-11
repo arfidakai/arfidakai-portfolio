@@ -1,51 +1,51 @@
-'use client';
-
-import { motion } from 'motion/react';
 import { portfolioData } from '@/data/portfolio-data';
 
 export const Experience = () => (
-  <section id="experience" className="py-24 px-6 sm:px-8 md:py-32 md:px-24 bg-[#0A0C14]">
-    <div className="max-w-6xl mx-auto">
-      <div className="max-w-2xl mb-14">
-        <span className="text-indigo-300 font-bold tracking-widest uppercase text-xs mb-4 block">Experience</span>
-        <h2 className="text-4xl md:text-5xl font-bold text-white mb-5">Production work, end to end.</h2>
-        <p className="text-stone-300 text-lg font-light leading-relaxed">
-          Building and maintaining public platforms, internal tools, and content systems with product and operational teams.
-        </p>
+  <section id="experience" className="editorial-section">
+    <div className="editorial-container">
+      <div className="editorial-heading">
+        <p className="section-index">02 / Experience</p>
+        <div>
+          <h2 className="section-title">Production work, end to end.</h2>
+          <p className="mt-5 max-w-2xl text-base leading-7 text-[#45433F] sm:text-lg sm:leading-8">
+            Building and maintaining public platforms, internal tools, and content systems with product and operational teams.
+          </p>
+        </div>
       </div>
 
-      <div className="space-y-6">
-        {portfolioData.experience.map((role, index) => (
-          <motion.article
+      <div className="border-t border-[#141414]/35">
+        {portfolioData.experience.map((role) => (
+          <article
             key={`${role.company}-${role.role}`}
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: index * 0.1 }}
-            className="rounded-[2rem] border border-white/10 bg-[#161924] p-6 sm:p-9"
+            className="grid gap-5 border-b border-[#141414]/20 py-8 md:grid-cols-[minmax(150px,0.35fr)_minmax(0,1.65fr)] md:gap-12 md:py-10"
           >
-            <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-              <div>
-                <h3 className="text-2xl font-bold text-white">{role.role}</h3>
-                <p className="mt-1 text-lg text-indigo-300">{role.company}</p>
-              </div>
-              <p className="text-sm font-medium text-stone-200 sm:text-right">
-                {role.period}
-                {role.arrangement && <span className="block text-stone-300">{role.arrangement}</span>}
-              </p>
+            <div className="font-mono text-xs leading-6 text-[#65615B]">
+              <p>{role.period}</p>
+              {role.arrangement && <p>{role.arrangement}</p>}
             </div>
-            <ul className="mt-7 space-y-3">
-              {role.responsibilities.map((responsibility) => (
-                <li key={responsibility} className="flex gap-3 text-stone-200 leading-relaxed">
-                  <span className="mt-2 w-1.5 h-1.5 shrink-0 rounded-full bg-indigo-400" />
-                  <span>{responsibility}</span>
-                </li>
-              ))}
-            </ul>
-          </motion.article>
+            <div>
+              <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:gap-3">
+                <h3 className="font-display text-3xl leading-tight text-[#141414]">{role.role}</h3>
+                <p className="font-mono text-xs uppercase tracking-wide text-[#B3431F]">
+                  {role.company}
+                </p>
+              </div>
+              <ul className="mt-5 max-w-3xl space-y-3">
+                {role.responsibilities.map((responsibility) => (
+                  <li
+                    key={responsibility}
+                    className="grid grid-cols-[12px_minmax(0,1fr)] gap-3 text-sm leading-6 text-[#45433F] sm:text-base"
+                  >
+                    <span aria-hidden="true" className="font-mono text-[#B3431F]">—</span>
+                    <span>{responsibility}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </article>
         ))}
       </div>
-      <p className="mt-6 text-sm text-stone-300">
+      <p className="mt-5 font-mono text-[11px] leading-5 text-[#65615B]">
         Private codebases. Happy to walk through the work in an interview.
       </p>
     </div>

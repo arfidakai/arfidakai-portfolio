@@ -1,10 +1,29 @@
 import type { Metadata } from "next";
+import { DM_Sans, IBM_Plex_Mono, Instrument_Serif } from "next/font/google";
 import "./styles/index.css";
 
 const siteUrl = "https://arfidakai-portfolio.vercel.app/";
-const linkedinUrl = "https://linkedin.com/in/arfidapinata";
+const linkedinUrl = "https://linkedin.com/in/arfidanuhapinata";
 const description =
   "Full-stack developer from Indonesia (GMT+7) building production web apps, payment-integrated systems, CMS platforms, and AI-powered features with React, Next.js, TypeScript, and Node.js. Open to remote roles.";
+
+const bodyFont = DM_Sans({
+  subsets: ["latin"],
+  variable: "--font-body",
+  display: "swap",
+});
+const displayFont = Instrument_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-display",
+  display: "swap",
+});
+const monoFont = IBM_Plex_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-mono",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -43,7 +62,7 @@ export default function RootLayout({
       <head>
         <link rel="canonical" href={siteUrl} />
       </head>
-      <body className="antialiased">
+      <body className={`${bodyFont.variable} ${displayFont.variable} ${monoFont.variable} antialiased`}>
         {children}
         <script
           type="application/ld+json"
