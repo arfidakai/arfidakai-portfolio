@@ -1,7 +1,37 @@
+'use client';
+
 import Image from 'next/image';
+import { useState } from 'react';
 import { portfolioData } from '@/data/portfolio-data';
 
 type Project = (typeof portfolioData.projects)[number];
+
+const ProjectScreenshot = ({ project }: { project: Project }) => {
+  const [imageUnavailable, setImageUnavailable] = useState(false);
+
+  if (imageUnavailable) {
+    return (
+      <div className="flex h-full w-full items-center justify-center bg-[#E8E2D6] px-4 text-center font-mono text-xs tracking-wide text-[#65615B]">
+        Screenshot coming soon
+      </div>
+    );
+  }
+
+  return (
+    <Image
+      src={project.image}
+      alt={
+        project.imageAlt
+          ? project.imageAlt
+          : `${project.title} project screenshot`
+      }
+      fill
+      sizes="(max-width: 767px) 90vw, (max-width: 1023px) 40vw, 360px"
+      className="object-cover"
+      onError={() => setImageUnavailable(true)}
+    />
+  );
+};
 
 const ProjectRow = ({
   project,
@@ -57,9 +87,9 @@ const ProjectRow = ({
       </p>
 
       <div className="mt-6 flex flex-wrap gap-x-6 gap-y-3 font-mono text-xs uppercase tracking-wide">
-        {project.link && (
+        {project.liveUrl && (
           <a
-            href={project.link}
+            href={project.liveUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="editorial-link inline-flex min-h-11 items-center text-[#141414]"
@@ -79,24 +109,14 @@ const ProjectRow = ({
     </div>
 
     <div className="relative aspect-[4/5] overflow-hidden border border-[#141414]/15 bg-[#E8E2D6] opacity-100 transition duration-500 md:aspect-[4/5] lg:scale-[0.97] lg:opacity-0 lg:group-hover:scale-100 lg:group-hover:opacity-100 lg:group-focus-within:scale-100 lg:group-focus-within:opacity-100">
-      <Image
-        src={project.image}
-        alt={
-          'imageAlt' in project && project.imageAlt
-            ? project.imageAlt
-            : `${project.title} project screenshot`
-        }
-        fill
-        sizes="(max-width: 767px) 90vw, (max-width: 1023px) 40vw, 360px"
-        className="object-cover"
-      />
+      <ProjectScreenshot project={project} />
     </div>
   </article>
 );
 
 export const Projects = () => {
-  const featuredProjects = portfolioData.projects.slice(0, 4);
-  const moreProjects = portfolioData.projects.slice(4);
+  const featuredProjects = portfolioData.projects.slice(0, 3);
+  const moreProjects = portfolioData.projects.slice(3);
 
   return (
     <section id="projects" className="editorial-section">

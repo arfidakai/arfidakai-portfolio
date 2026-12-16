@@ -1,3 +1,16 @@
+type PortfolioProject = {
+  title: string;
+  subtitle: string;
+  problem: string;
+  built: string[];
+  image: string;
+  imageAlt?: string;
+  stack: string[];
+  liveUrl?: string;
+  github: string;
+  category?: string;
+};
+
 export const portfolioData = {
   personal: {
     name: "Arfida Nuha Pinata",
@@ -90,7 +103,7 @@ export const portfolioData = {
       ],
       image: "/projects/lecturely.png",
       stack: ["Next.js", "TypeScript", "Supabase", "Groq API", "Vercel"],
-      link: "https://lecturely-arfidakai.vercel.app/",
+      liveUrl: "https://lecturely-arfidakai.vercel.app/",
       github: "https://github.com/arfidakai/Lecturely",
     },
     {
@@ -105,7 +118,7 @@ export const portfolioData = {
       ],
       image: "/projects/mealplan.png",
       stack: ["Next.js App Router", "TypeScript", "REST API", "Vercel"],
-      link: "https://meal-plan-pi.vercel.app/",
+      liveUrl: "https://meal-plan-pi.vercel.app/",
       github: "https://github.com/arfidakai/meal-plan",
     },
     {
@@ -119,25 +132,8 @@ export const portfolioData = {
       ],
       image: "/projects/kaizen.png",
       stack: ["Next.js", "TypeScript", "Tailwind CSS", "Supabase"],
-      link: "https://kaizen-ten.vercel.app/",
+      liveUrl: "https://kaizen-ten.vercel.app/",
       github: "https://github.com/arfidakai/kaizen",
-    },
-    {
-      title: "Rapihin.ai",
-      subtitle: "Automated Thesis Formatter",
-      category: "Hackathon",
-      problem:
-        "Formatting a thesis manually to match university guidelines is repetitive and time-consuming.",
-      built: [
-        "Built document upload and formatting for .doc/.docx files using national, ITB, UI, and UGM guidelines.",
-        "Added JWT registration and login with formatting history.",
-        "Built with React 19 and Vite, FastAPI (Python), and python-docx.",
-      ],
-      image: "/projects/rapihin-ai.png",
-      imageAlt: "Rapihin.ai screenshot placeholder",
-      stack: ["React 19", "Vite", "FastAPI", "Python", "python-docx"],
-      link: null,
-      github: "https://github.com/arfidakai/Rapihin.ai",
     },
     {
       title: "Moodly",
@@ -150,10 +146,26 @@ export const portfolioData = {
       ],
       image: "/projects/moodly.png",
       stack: ["React", "Tailwind CSS", "Chart.js"],
-      link: "https://arfidakai.github.io/moodly/",
+      liveUrl: "https://arfidakai.github.io/moodly/",
       github: "https://github.com/arfidakai/moodly",
     },
-  ],
+    {
+      title: "Rapihin.ai",
+      subtitle: "Automated Thesis Formatter",
+      category: "Hackathon prototype · In progress",
+      problem:
+        "Formatting a thesis manually to match university guidelines is repetitive and time-consuming.",
+      built: [
+        "Built document upload and formatting for .doc/.docx files using national, ITB, UI, and UGM guidelines.",
+        "Added JWT registration and login with formatting history.",
+        "Built with React 19 and Vite, FastAPI (Python), and python-docx.",
+      ],
+      image: "/images/rapihin.png",
+      imageAlt: "Rapihin.ai screenshot",
+      stack: ["React 19", "Vite", "FastAPI", "Python", "python-docx"],
+      github: "https://github.com/arfidakai/Rapihin.ai",
+    },
+  ] as PortfolioProject[],
   contact: {
     label: "Get in Touch",
     title: "Open to remote opportunities.",
